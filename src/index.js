@@ -1,9 +1,10 @@
-import { getPackageInfo } from '../src/utils/package-json.js'
+import dispatcher from './commands/dispatcher.js'
+import parseArguments from './cli/parser.js'
 
-const pkg =getPackageInfo()
-
+const args = process.argv.slice(2)
 
 export default function run() {
-    console.log(`Hunt v${pkg.version} \n\nA fast file hunting tool`)
+    const parsedArgs = parseArguments(args)
+    dispatcher(parsedArgs)
 }
 
