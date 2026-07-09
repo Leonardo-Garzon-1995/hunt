@@ -9,7 +9,11 @@ const packageJsonPath = path.join(__dirname, '..', '..', 'package.json')
 
 
 
-
+/**
+ * Reads the package.json file and returns its contents as a JavaScript object.
+ * 
+ * @returns {Object}
+ */
 function getPackageInfo() {
     const packageJsonRaw = fs.readFileSync(packageJsonPath, 'utf8')
 

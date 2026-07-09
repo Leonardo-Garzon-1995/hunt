@@ -10,19 +10,18 @@ const FLAGS = {
     HIDDEN: "--hidden"
 }
 
-const BUILTIN_COMMANDS = new Set([
-    'version',
-    'help'
-])
-
 const BUILTIN_FLAGS = new Set([
     '--help',
-    '--version'
+    '--version',
+])
+
+const OPTION_FLAGS = new Set([
+    '--case-sensitive'
 ])
 
 export {
     COMMANDS,
     FLAGS,
-    BUILTIN_COMMANDS,
-    BUILTIN_FLAGS
+    BUILTIN_FLAGS,
+    OPTION_FLAGS
 }

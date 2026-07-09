@@ -13,19 +13,18 @@ function walkRecursive(rootDir, currentDir, results=[]) {
         throw new Error(`Path not found: ${currentDir}`)
     }
 
-    const entries = fs.readdirSync(currentDir)
+    const entries = fs.readdirSync(currentDir, { withFileTypes: true })
 
     for (const entry of entries) {
-        if (entry === '.git') continue
-        const fullPath = path.join(currentDir, entry)
+        if (entry.name === '.git') continue
+
+        const fullPath = path.join(currentDir, entry.name)
 
         const relativePath = path.relative(rootDir, fullPath).split(path.sep).join('/');
 
-        let stats = fs.lstatSync(fullPath)
-
-        if (stats.isFile()) {
+        if (entry.isFile()) {
             results.push(relativePath)
-        } else if (stats.isDirectory()) {
+        } else if (entry.isDirectory()) {
             walkRecursive(rootDir, fullPath, results)
         }
     }

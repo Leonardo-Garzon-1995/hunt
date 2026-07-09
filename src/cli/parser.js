@@ -1,11 +1,16 @@
-import { COMMANDS, FLAGS, BUILTIN_COMMANDS, BUILTIN_FLAGS } from '../constants.js'
+import { COMMANDS, FLAGS, BUILTIN_FLAGS, OPTION_FLAGS } from '../constants.js'
 
 function normalizeArg(arg) {
     return arg.replace(/^-+/, '')
 }
 
+/**
+ * 
+ * @param {string[]} args 
+ * @returns {Object}
+ */
 export default function parseArguments(args) {
-    if (!args || args.length === 0) {
+    if (!Array.isArray(args) || !args || args.length === 0) {
         return {
             command: null,
             args: {}
@@ -14,16 +19,26 @@ export default function parseArguments(args) {
 
     const arg = args[0]
 
-    if (BUILTIN_COMMANDS.has(arg) || BUILTIN_FLAGS.has(arg)) {
+    if (BUILTIN_FLAGS.has(arg)) {
         return {
             command: normalizeArg(arg),
             args: {}
         }
     } else {
-        return {
-            command: 'search',
-            args: {
-                pattern: arg
+        if (OPTION_FLAGS.has(arg)) {
+            return {
+                command: 'search',
+                args: {
+                    pattern: args[1],
+                    flag: normalizeArg(arg)
+                }
+            }
+        } else {
+            return {
+                command: 'search',
+                args: {
+                    pattern: arg
+                }
             }
         }
     }
