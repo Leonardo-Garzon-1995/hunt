@@ -6,13 +6,14 @@ import { OPTION_FLAGS } from "../constants.js"
  * 
  * @param {Object} commandObj
  */
-export default function search(commandObj, path=process.cwd()) {
+export default function search(commandObj) {
+    const path = commandObj.args.path || process.cwd()
     const files = walk(path)
-    const {pattern, flag } = commandObj.args
+    const {pattern } = commandObj.args
 
     let matches
 
-    if(flag === 'case-sensitive') {
+    if(commandObj.args['case-sensitive']) {
         matches = files.filter(f => f.includes(pattern))
     } else {
         const lowerPattern = pattern.toLowerCase()

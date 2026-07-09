@@ -13,33 +13,46 @@ export default function parseArguments(args) {
     if (!Array.isArray(args) || !args || args.length === 0) {
         return {
             command: null,
-            args: {}
+            positionals: [],
+            args: {},
         }
     }
 
-    const arg = args[0]
+    const result = {
+        command: 'search',
+        args: {}
+    }
 
-    if (BUILTIN_FLAGS.has(arg)) {
-        return {
-            command: normalizeArg(arg),
-            args: {}
-        }
-    } else {
-        if (OPTION_FLAGS.has(arg)) {
-            return {
-                command: 'search',
-                args: {
-                    pattern: args[1],
-                    flag: normalizeArg(arg)
-                }
-            }
+    const positionals = []
+
+    let index = 0
+
+    while (index < args.length) {
+        const token = args[index]
+        if (token.startsWith('-')) {
+            const normalized = normalizeArg(token)
+
+            const nextToken = args[index + 1]
+            if (BUILTIN_FLAGS.has(token)) {
+                result.command = normalized
+                return result
+            } else if (OPTION_FLAGS.has(token)) {
+                result.args[normalized] = true
+                index++
+
+            } 
         } else {
-            return {
-                command: 'search',
-                args: {
-                    pattern: arg
-                }
-            }
+            positionals.push(token)
+            index++
         }
     }
+
+    if (positionals.length > 0) {
+        result.args.pattern = positionals[0]
+        if (positionals.length > 1) {
+            result.args.path = positionals[1]
+        }
+    }
+
+    return result
 }
