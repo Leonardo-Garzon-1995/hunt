@@ -15,13 +15,18 @@ const BUILTIN_FLAGS = new Set([
     '--version',
 ])
 
-const OPTION_FLAGS = new Set([
+const BOOLEAN_FLAGS = new Set([
     '--case-sensitive'
+])
+
+const VALUE_FLAGS = new Set([
+    '--exclude'
 ])
 
 export {
     COMMANDS,
     FLAGS,
     BUILTIN_FLAGS,
-    OPTION_FLAGS
+    BOOLEAN_FLAGS,
+    VALUE_FLAGS
 }

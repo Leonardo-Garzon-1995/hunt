@@ -1,5 +1,4 @@
 import walk from "../core/walker.js"
-import { OPTION_FLAGS } from "../constants.js"
 
 /**
  * Search for a pattern in the file system.
@@ -7,26 +6,44 @@ import { OPTION_FLAGS } from "../constants.js"
  * @param {Object} commandObj
  */
 export default function search(commandObj) {
-    const path = commandObj.args.path || process.cwd()
+    try {
+        const path = commandObj.args.path || process.cwd()
+        const pattern = commandObj.args.pattern
+
+        const caseSensitive = commandObj.args['case-sensitive'] || false
+        const exclude = commandObj.args.exclude || null
+
+        const matches = findMatches(path, pattern, { caseSensitive, exclude })
+
+        if (matches.length === 0) {
+            console.log(`No matches found for pattern "${pattern}" in path "${path}"`)
+        }
+
+        matches.forEach(match => {
+            console.log(match)
+        })
+
+        
+    } catch (error) {
+        throw new Error(error)
+    }
+}
+
+function findMatches(path=process.cwd(), pattern, {caseSensitive=false, exclude}={}) {
     const files = walk(path)
-    const {pattern } = commandObj.args
 
     let matches
-
-    if(commandObj.args['case-sensitive']) {
+    
+    if(caseSensitive) {
         matches = files.filter(f => f.includes(pattern))
     } else {
         const lowerPattern = pattern.toLowerCase()
-        
         matches = files.filter(f => f.toLowerCase().includes(lowerPattern))
     }
 
-    if (matches.length === 0) {
-        console.info('No matches found')
-        return
+    if (exclude) {
+        matches = matches.filter(m => !m.includes(exclude))
     }
 
-    for (const match of matches) {
-        console.log(match)
-    }
+    return matches
 }

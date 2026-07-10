@@ -9,8 +9,6 @@ Hunt is a small Node.js command-line tool for finding files by name. It walks a 
 
 ## Installation
 
-Install dependencies:
-
 ```sh
 npm install
 ```
@@ -44,7 +42,7 @@ hunt <pattern> <path>
 Run a case-sensitive search:
 
 ```sh
-hunt --case-sensitive <pattern>
+hunt --case-sensitive <pattern> <path>
 ```
 
 Show help:

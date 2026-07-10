@@ -1,4 +1,4 @@
-import { COMMANDS, FLAGS, BUILTIN_FLAGS, OPTION_FLAGS } from '../constants.js'
+import { COMMANDS, FLAGS, BUILTIN_FLAGS, BOOLEAN_FLAGS, VALUE_FLAGS } from '../constants.js'
 
 function normalizeArg(arg) {
     return arg.replace(/^-+/, '')
@@ -36,11 +36,17 @@ export default function parseArguments(args) {
             if (BUILTIN_FLAGS.has(token)) {
                 result.command = normalized
                 return result
-            } else if (OPTION_FLAGS.has(token)) {
+            } else if (BOOLEAN_FLAGS.has(token)) {
                 result.args[normalized] = true
                 index++
 
-            } 
+            } else if (VALUE_FLAGS.has(token)) {
+                if (!nextToken || nextToken.startsWith('-')) {
+                    throw new Error(`Flag ${token} requires a value`)
+                }
+                result.args[normalized] = nextToken
+                index += 2
+            }
         } else {
             positionals.push(token)
             index++
